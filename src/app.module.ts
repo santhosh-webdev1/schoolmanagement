@@ -8,6 +8,7 @@ import { SubjectsModule } from './subjects/subjects.module';
 import { ClassesModule } from './classes/classes.module';
 import { TeacherAssignmentModule } from './teacher-assignment/teacher-assignment.module';
 import { AttendanceModule } from './attendance/attendance.module';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
@@ -25,7 +26,7 @@ import { AttendanceModule } from './attendance/attendance.module';
         password: configService.get<string>('DB_PASS'),
         database: configService.get<string>('DB_NAME'),
         autoLoadEntities: true,
-        synchronize : false,
+        synchronize : true,
         migrations: [__dirname + '/migrations/*{.ts,.js}'],
         cli: {
           migrationsDir: 'src/migrations',
@@ -34,6 +35,8 @@ import { AttendanceModule } from './attendance/attendance.module';
     }),
 
     UsersModule,
+
+    AuthModule,
 
     SubjectsModule,
 

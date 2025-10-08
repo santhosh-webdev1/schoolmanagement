@@ -13,6 +13,12 @@ async function bootstrap() {
     })
   )
 
+  app.enableCors({
+    origin: 'http://localhost:5173', // React dev server
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
+    credentials: true, // if you want to send cookies or auth headers
+  });
+
   await app.listen(process.env.PORT ?? 3000);
 
 

@@ -1,4 +1,4 @@
-import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import { UserRole } from "../enums/user-role";
 import { TeacherAssignment } from "src/teacher-assignment/entities/teacher-assignment.entity";
 import { Attendance } from "src/attendance/entities/attendance.entity";
@@ -15,7 +15,7 @@ export class User {
     @Column({unique : true})
     email : string;
 
-    @Column()
+    @Column({nullable : true})
     password : string;
 
     @Column({nullable : false})
@@ -30,8 +30,11 @@ export class User {
     @Column({ default : false })
     is_verified : boolean;
 
-    @Column()
-    dbToken : string;
+    @Column({ type : 'varchar',nullable : true})
+    dbToken : string | null;
+
+    @Column({ type : 'timestamp', nullable : true})
+    dbTokenExpiry : Date | null;
 
 
     // teacher fields
@@ -57,8 +60,10 @@ export class User {
     @OneToMany(() => User,(user) => user.createdBy)
     createdUsers : User[];
 
-    @ManyToOne(() => User, (user) => user.createdUsers, {nullable : true, onDelete : 'SET NULL'})
-    createdBy : User;
+    @ManyToOne(() => User, (user) => user.createdUsers, { nullable: true, onDelete: 'SET NULL' })
+    @JoinColumn({ name: 'createdById' }) // this explicitly tells TypeORM the FK column name
+    createdBy: User | null;
+
 
     // relationships
     @OneToMany(() => TeacherAssignment, (ta) => ta.teacher)
@@ -72,9 +77,9 @@ export class User {
     markedAttendance : Attendance[];
 
     
-    @Column({ type : 'timestamp'})
+    @CreateDateColumn({ type : 'timestamp'})
     createdAt : Date;
 
-    @Column({ type : 'timestamp' })
+    @UpdateDateColumn({ type : 'timestamp' })
     updatedAt : Date;
 }
